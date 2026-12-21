@@ -63,8 +63,8 @@ Detailed experimental results, comparative evaluations, ablation studies, and me
 Clone the repository:
 
 ```bash
-git clone https://github.com/nisarahmedrana/AttentionFusionIQA.git
-cd AttentionFusionIQA
+git clone https://github.com/nisarahmedrana/QualityNet.git
+cd QualityNet
 ```
 
 Install the required dependencies:
