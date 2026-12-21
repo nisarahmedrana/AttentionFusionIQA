@@ -1,46 +1,105 @@
-# AttentionFusionIQA: Two-Stream Attention-based Image Quality Assessment Model
-AttentionFusionIQA is an innovative and state-of-the-art image quality assessment (IQA) model designed to objectively evaluate the quality of images. This model leverages the power of attention mechanisms to focus on the most important regions within an image, enabling more accurate and human-perceptually aligned quality predictions.
+# QualityNet: A Multi-Stream Fusion Framework for Blind Image Quality Assessment
 
-##Key Features:
+[![Paper](https://img.shields.io/badge/Paper-Scientific%20Reports-blue)](https://doi.org/10.1038/s41598-024-77076-4)
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![TensorFlow](https://img.shields.io/badge/Framework-TensorFlow-orange)
+![Task](https://img.shields.io/badge/Task-Blind%20IQA-green)
 
-1. **Two-Stream Architecture:** AttentionFusionIQA employs a unique two-stream architecture that combines features extracted from two distinct backbones, enhancing the model's ability to capture meaningful image details effectively.
+## Overview
 
-2. **Spatial and Channel Attention:** The model incorporates spatial and channel attention mechanisms to provide higher weights to the region of interest in the image. This attention-driven approach ensures more precise and relevant quality predictions.
+This repository provides the implementation of **QualityNet**, a deep learning framework for Blind Image Quality Assessment (BIQA), published in *Scientific Reports* (Nature Portfolio).
 
-3. **Quality-Aware Loss Function:** AttentionFusionIQA utilizes a quality-aware loss function that combines prediction error and correlation-based loss to optimize image quality predictions, leading to superior performance.
+QualityNet estimates perceptual image quality without requiring a pristine reference image. The proposed framework integrates complementary representations from parallel ResNet- and EfficientNet-based feature extraction streams, employing spatial and channel attention to emphasize perceptually relevant information. A quality-aware loss function jointly optimizes prediction accuracy and correlation with subjective human quality scores.
 
-4. **Evaluation Metrics:** The model is rigorously evaluated using standard correlation metrics such as Pearson correlation coefficient (PLCC), Spearman rank-order correlation coefficient (SROCC), and Kendall's rank-order correlation coefficient (KROCC) to ensure reliable and meaningful results.
+The framework was evaluated on four benchmark datasets encompassing authentic and synthetic image distortions, demonstrating strong agreement with human perceptual judgments and cross-dataset generalization.
 
-##Benefits:
+**Paper:** [QualityNet: A multi-stream fusion framework with spatial and channel attention for blind image quality assessment](https://www.nature.com/articles/s41598-024-77076-4)
 
-- Enhanced Image Quality Assessment: AttentionFusionIQA offers more accurate and robust image quality predictions, aligning closely with human perceptual judgment.
-- Generalizability: The model demonstrates excellent generalization capabilities by effectively handling authentic and synthetic distortion datasets.
-- Visual Attention Visualization: AttentionFusionIQA provides attention maps through GradCAM, allowing users to visualize the regions of interest that influence the predictions.
+## Key Contributions
 
-##Usage:
+- **Multi-Stream Feature Extraction:** Integration of complementary deep representations from two parallel neural network backbones.
+- **Spatial Attention:** Emphasis on perceptually significant spatial regions.
+- **Channel Attention:** Adaptive weighting of informative feature channels.
+- **Feature Fusion:** Integration of complementary representations for perceptual quality prediction.
+- **Quality-Aware Loss:** Joint optimization of Mean Absolute Error (MAE) and Pearson Linear Correlation Coefficient (PLCC).
+- **Model Interpretability:** Grad-CAM-based visualization of regions contributing to quality predictions.
+- **Generalization:** Evaluation across authentic and synthetically distorted image datasets.
 
-The code repository contains the implementation of AttentionFusionIQA in Python, along with necessary instructions and datasets for training and evaluation. Researchers and developers can utilize this model for various image quality assessment tasks, including image processing, content-aware algorithms, and image enhancement applications.
+## Benchmark Datasets
 
-**Dependencies:**
+The datasets used in this research are publicly available for research and development purposes through their respective repositories.
 
-AttentionFusionIQA requires Python 3.x and the following libraries: TensorFlow, Keras, NumPy, Matplotlib, and scikit-learn.
+| Dataset | Distortion Type | Download |
+|---|---|---|
+| TID2013 | Synthetic | [Dataset](https://www.ponomarenko.info/tid2013.htm) |
+| LIVE Challenge (LIVE-C) | Authentic | [Dataset](http://live.ece.utexas.edu/research/ChallengeDB/) |
+| KonIQ-10k | Authentic | [Dataset](https://database.mmsp-kn.de/koniq-10k-database.html) |
+| BIQ2021 | Authentic | [Dataset](https://github.com/nisarahmedrana/BIQ2021) |
 
-**License:**
+Users should comply with the respective dataset licenses and usage conditions.
 
-This project is open-source under the [MIT License]([link-to-license-file](https://github.com/git/git-scm.com/blob/main/MIT-LICENSE.txt)).
+## Evaluation Metrics
 
-**Contributions:**
+The framework is evaluated using standard image quality assessment metrics:
 
-We welcome contributions from the community to enhance and improve AttentionFusionIQA.
+- Pearson Linear Correlation Coefficient (PLCC)
+- Spearman Rank-Order Correlation Coefficient (SROCC)
+- Kendall Rank-Order Correlation Coefficient (KROCC)
 
-**Citation:**
+Detailed experimental results, comparative evaluations, ablation studies, and methodological descriptions are available in the published article.
 
-If you use AttentionFusionIQA in your research or work, kindly cite our paper [Blind Image Quality Assessment Using Multi-Stream Architecture with Spatial and Channel Attention](https://arxiv.org/abs/2307.09857) in your publications.
+## Dependencies
 
-**Disclaimer:**
+- Python 3.x
+- TensorFlow
+- Keras
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Jupyter Notebook
 
-AttentionFusionIQA is a research project and should be used for academic and non-commercial purposes only. We are not responsible for any misuse or any damages that may arise from the use of this model.
+## Getting Started
 
-For any queries or support, please feel free to reach out to us at [nisarahmedrana@yahoo.com](nisarahmedrana@yahoo.com).
+Clone the repository:
 
-**Let's improve image quality assessment with AttentionFusionIQA!**
+```bash
+git clone https://github.com/nisarahmedrana/AttentionFusionIQA.git
+cd AttentionFusionIQA
+```
+
+Install the required dependencies:
+
+```bash
+pip install tensorflow keras numpy matplotlib scikit-learn notebook
+```
+
+Download the required datasets, configure the corresponding dataset paths, and open `AttentionFusionIQA.ipynb` to access the model implementation.
+
+## Publication
+
+Aslam, M. A., Wei, X., Khalid, H., Ahmed, N., Shuangtong, Z., Liu, X., & Xu, Y. (2024). QualityNet: A multi-stream fusion framework with spatial and channel attention for blind image quality assessment. *Scientific Reports*, 14, 26039.
+
+**DOI:** [10.1038/s41598-024-77076-4](https://doi.org/10.1038/s41598-024-77076-4)
+
+## Citation
+
+If you use this implementation or build upon this research, please cite:
+
+```bibtex
+@article{aslam2024qualitynet,
+  title={QualityNet: A multi-stream fusion framework with spatial
+         and channel attention for blind image quality assessment},
+  author={Aslam, Muhammad Azeem and Wei, Xu and Khalid, Hassan
+          and Ahmed, Nisar and Shuangtong, Zhu and Liu, Xin
+          and Xu, Yimei},
+  journal={Scientific Reports},
+  volume={14},
+  pages={26039},
+  year={2024},
+  doi={10.1038/s41598-024-77076-4}
+}
+```
+
+## Contributions and Contact
+
+Contributions, suggestions, and discussions are welcome. For technical questions, please open an issue in this repository.
